@@ -46,8 +46,8 @@
   },
   "runtime": {
     "file": "brain.glb",
-    "bytes": 5865004,
-    "sha256": "1e8d62f8579c195a85cf81790cd74b7d1d158e182f418767668089e209f0c478"
+    "bytes": 1131376,
+    "sha256": "10702cc43c0a54fdc900eced69b94760d41fcbd7fc360ac4d8071a55c59a128a"
   },
   "structures": [
     {

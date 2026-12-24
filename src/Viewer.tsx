@@ -18,6 +18,11 @@ import { pickVisibleMesh } from './picking'
 import { fitDistance, framingCenter, surfacePoints } from './framing'
 import { byId, emphasis, structures, type View } from './anatomy'
 
+// The model is meshopt-compressed. Its decoder (about 8 KB gzipped, WebAssembly
+// inline) is imported when a model loads rather than with the page.
+const meshoptDecoder = () =>
+  import('three/addons/libs/meshopt_decoder.module.js').then((module) => module.MeshoptDecoder)
+
 const MODEL_BYTES = 5_865_004
 
 export type ViewerHandle = {
@@ -284,7 +289,9 @@ export default function Viewer(props: Props) {
         if (data.byteLength < 12 || new DataView(data).getUint32(0, true) !== 0x46546c67) {
           throw new Error('The model file is missing or is not a valid GLB.')
         }
-        const gltf = await new GLTFLoader().parseAsync(data, '')
+        const gltf = await new GLTFLoader()
+          .setMeshoptDecoder(await meshoptDecoder())
+          .parseAsync(data, '')
         loaded = gltf.scene
         const ids = new Set<string>()
         loaded.traverse((object) => {
